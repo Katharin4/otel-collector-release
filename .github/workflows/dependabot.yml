@@ -18,7 +18,8 @@ concurrency:
 jobs:
   bump-otel-versions:
     name: Sync OTEL collector versions
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]' ||
+      github.event.pull_request.user.login == 'Katharin4'
     runs-on: ubuntu-latest
 
     steps:
@@ -29,9 +30,15 @@ jobs:
           # commit and push updates back to it.
           ref: ${{ github.head_ref }}
 
-      - name: Extract Dependabot metadata
+      #- name: Extract Dependabot metadata
+      #  id: meta
+      #  uses: dependabot/fetch-metadata@v2
+
+      - name: Simulate Dependabot metadata for fork test
         id: meta
-        uses: dependabot/fetch-metadata@v2
+        run: |
+          echo "dependency-names=go.opentelemetry.io/collector/cmd/builder" >> "$GITHUB_OUTPUT"
+          echo "new-version=0.167.0" >> "$GITHUB_OUTPUT"
 
       - name: Check for an OTEL builder dependency update
         id: check

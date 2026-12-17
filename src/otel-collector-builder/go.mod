@@ -1,6 +1,6 @@
 module code.cloudfoundry.org/otel-collector-release/src/otel-collector-builder
 
-go 1.26.0
+go 1.26.9
 
 require go.opentelemetry.io/collector/cmd/builder v0.162.0
 
